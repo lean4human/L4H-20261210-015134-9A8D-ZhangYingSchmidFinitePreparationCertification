@@ -24,6 +24,30 @@
           "value": "该猜想问的是，若不存在能解释所有量子态测量统计的共同模型，能否用有限个量子态给出操作性的认证。认证所用的不等式只依赖所观测的概率以及制备与效应的操作恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive dimensions and outcome counts exclude degenerate zero-dimensional systems. Zero or repeated effects and states remain covered by operational identities. The pair of comparison clauses excludes an empty witnessing family, since the empty table admits a model.",
+        "correspondence": {
+          "conclusion": "The existential finite density family and real coefficients and bound satisfy the universal noncontextual upper bound and the simultaneous strict Born violation. Both comparisons share precisely the same weights and state family.",
+          "correspondence": "The frozen target implements the README using Fin, PosSemidef, trace, HasSum, Finset, and explicit real double sums. Trace cyclicity identifies its real Born probability with the paper formula, and finite indexing is a relabeling.",
+          "definitions": "Definitions 1–3 pp. 3–4 supply the common discrete model, normalization, effect and preparation operational identities and global classicality. The frozen target specializes to one measurement and one certain output per preparation.",
+          "hypotheses": "For all positive finite dimensions and outcome counts, M is a POVM and the Born table indexed by all density matrices admits no common model. Each model has nonnegative normalized weights and responses and satisfies every indicated real identity.",
+          "reviewer": "site-review-_dfAazgD5zt_DUVvvDhg6NyzcNVKe1Aru0H_yAjqc3w",
+          "scope": "The statement follows the paper’s finite-dimensional setting and discrete summation conventions. Quantitative preparation counts, noise-optimal pure-state constructions, infinite dimensions and measurable integral extensions remain outside the stated target.",
+          "source_statement": "Conjecture 1 on p. 10 asks for finite preparations to certify any nonclassical finite-outcome measurement through violation of a noncontextual inequality. The question is recorded as the positive proposition."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the operational predicates explicitly. The source correspondence relies on paper Definitions 1–3 and Conjecture 1, with the normalized one-setting specialization. The separately fixed TrureTuring result is intended for the subsequent proof PR.",
+        "domains": "The target quantifies over positive natural d and m, complex square matrices and real ontic weights, responses, tables, inequality weights and thresholds. Fin n and the density subtype express finite and global families respectively.",
+        "evidence": {
+          "audit_sha256": "e7d37cbaa26ea9d4b4a7ddc12b7f48a661b7d763458f827d571567a39474b17c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82d7c7544faac20e6e868e22a0ec4b59e422eff369092a18b8bef52a91c605b8"
+        },
+        "nonvacuity": "The premise rejects existence of one model for the full Born table. The conclusion provides both a universal bound for all model-admitting tables and a strict violation by the selected Born table. This precludes a zero-row witness.",
+        "preparer": "site-publication-1f8144c1cdb14c52c5f5df422018eb214cef9a32",
+        "reviewer": "site-review-_dfAazgD5zt_DUVvvDhg6NyzcNVKe1Aru0H_yAjqc3w",
+        "source_sha256": "0508be1b7f6e5546e980af12783ceec2f25cdcb1db72c7e73457cd3a478769f5",
+        "target_digest": "484f7c9c9b12c9202b9878969c86859291ba5cf5f28e7f42f8a6208b5902848b"
+      },
       "source": {
         "authors": [
           "Yujie Zhang",
@@ -36,7 +60,7 @@
         "revision": "1f8144c1cdb14c52c5f5df422018eb214cef9a32",
         "sha256": "0508be1b7f6e5546e980af12783ceec2f25cdcb1db72c7e73457cd3a478769f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "484f7c9c9b12c9202b9878969c86859291ba5cf5f28e7f42f8a6208b5902848b"
     }
   }
