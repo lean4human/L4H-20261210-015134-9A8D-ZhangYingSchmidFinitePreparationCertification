@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero dimension and zero outcome count are outside the positive finite domain. The one-dimensional and one-outcome cases are included.",
+      "clause": "povm-domain",
+      "conclusion": "For each such single finite measurement the target proceeds to an existential finite certification family.",
+      "definitions": "IsPOVM requires each complex matrix effect to be positive semidefinite and their finite sum to equal the identity matrix.",
+      "dependencies": "Only Mathlib matrix operations, order, natural numbers and finite sums are needed for IsPOVM.",
+      "hypotheses": "The two positivity assumptions specify positive dimension and outcome count. The measurement must satisfy IsPOVM and fail IsClassical.",
+      "nonvacuity": "Positive dimension gives a density matrix and positive outcome count permits a normalized response. Classical measurements fail the nonclassicality premise.",
+      "quantifiers": "Both d and m range over every positive natural number before the universally quantified measurement M.",
+      "scope_and_credit": "Paper §2 p. 3 defines single POVMs and §4 pp. 5–6 uses finite dimension d, while §4.3 p. 10 states Conjecture 1 for finite outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and mixed states are included. Repeated states are permitted and all identities among them must be preserved.",
+      "clause": "density-family",
+      "conclusion": "The existential family can depend on M, and its every member is a normalized quantum state.",
+      "definitions": "IsDensity is matrix positive semidefiniteness together with complex trace equal to one, the density matrix condition.",
+      "dependencies": "Mathlib provides complex matrices, positive semidefiniteness and trace. The selected family is indexed by Fin n.",
+      "hypotheses": "The family lives on the same complex Hilbert space as the measurement. No purity or rank condition is imposed.",
+      "nonvacuity": "For positive d the normalized identity matrix supplies a density matrix. The strict witness clauses force the selected family to be nonempty.",
+      "quantifiers": "All preparations in the existentially selected Fin n family must individually satisfy IsDensity.",
+      "scope_and_credit": "Paper §2 p. 3 treats a multi-state as a set of normalized quantum states and Conjecture 1 requires finitely many preparations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the preparation family is nonempty, normalization disallows an empty ontology. An infinite ontology is permitted through summable weights.",
+      "clause": "common-discrete-model",
+      "conclusion": "The definition grants the model precisely when the joint assignments satisfy normalization, both operational identity conditions and reproduction.",
+      "definitions": "NoncontextualTable uses real nonnegative μ and HasSum to one for each preparation. The arbitrary discrete type need not be finite.",
+      "dependencies": "Mathlib HasSum is the unconditionally convergent sum over the arbitrary discrete index type, matching the source sums of nonnegative weights.",
+      "hypotheses": "The table is indexed by a single family of states and the fixed measurement. All rows must use the same ontology and response function.",
+      "nonvacuity": "The normalization ensures each preparation carries probability mass one. A separate model selected for each row would fail the shared quantifier requirement.",
+      "quantifiers": "One ontology Λ and one pair of assignment functions are chosen outside the quantifiers over all preparations, outcomes and ontic states.",
+      "scope_and_credit": "Definition 1 and Eqs. (2)–(5) on paper p. 3 specialize to normalized preparations with one certain output and one measurement setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects and dependent effects are covered by the same identity implication. Even a single outcome must have response one.",
+      "clause": "effect-identities",
+      "conclusion": "Whenever the real linear combination of effects vanishes, the corresponding real combination of response values vanishes.",
+      "definitions": "Response membership combines nonnegativity, the sum to one and the preservation implication for every real linear effect identity.",
+      "dependencies": "Finite sums, complex scalar multiplication and real arithmetic express Definition 3 directly, and NoncontextualTable requires membership for every λ.",
+      "hypotheses": "The effect side of the implication is equality to the zero complex matrix with real scalar coefficients viewed in ℂ.",
+      "nonvacuity": "The constraints require actual normalized nonnegative responses, and the identity condition applies to every real relation, including the zero relation.",
+      "quantifiers": "Every ontic state has a response in the polytope, which quantifies over every real coefficient function β on the finite outcome set.",
+      "scope_and_credit": "Paper Definition 3 and Eqs. (6a)–(6c) p. 4 specialize the response constraints to a single measurement, using Eqs. (4b) and (5b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty finite subset contributes the zero identity. For finite families the universal subset condition captures every real linear relation.",
+      "clause": "preparation-identities",
+      "conclusion": "The corresponding combination of ontic preparation assignments must vanish pointwise at the same ontic state.",
+      "definitions": "Finite support is encoded by a Finset and scalar multiplication in the matrix space, with the corresponding real combination of weights.",
+      "dependencies": "Mathlib Finset sums, complex coercions of real scalars and real multiplication encode the normalized specialization of preparation identities.",
+      "hypotheses": "The only antecedent is the vanishing preparation combination. This includes every finite relation for arbitrary preparation index types.",
+      "nonvacuity": "Repeated state labels enforce equal preparation assignments through their difference relation, and mixture identities are also constrained.",
+      "quantifiers": "Each ontic state, each finite subset of preparation indices and each real coefficient function are universally quantified.",
+      "scope_and_credit": "Paper p. 3 Eqs. (4a) and (5a) require all operational preparation identities to be respected, with normalized states obtained at unit output probability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Infinite discrete ontologies are allowed, with convergence required for every entry. Zero preparation weights and zero responses are permitted.",
+      "clause": "table-reproduction",
+      "conclusion": "Every admissible table entry must agree exactly with the stipulated convergent ontic sum.",
+      "definitions": "The entry is the HasSum of the product of the response and preparation weight, expressed in real numbers.",
+      "dependencies": "Mathlib HasSum expresses reproduction and its summability in one proposition, and response membership supplies the response constraints.",
+      "hypotheses": "The reproduction clause follows the nonnegative normalized assignment and operational identity hypotheses in the same existential model.",
+      "nonvacuity": "The normalized nonnegative assignments imply nonnegative normalized table rows, so the unconstrained real array type does not add invalid models.",
+      "quantifiers": "Every preparation index and every finite outcome index are quantified within the same previously chosen ontology and assignments.",
+      "scope_and_credit": "Paper Eq. (3) p. 3 expresses reproduction for general scenarios. Trivial y and a single certain output per preparation give this exact product sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All density matrices including mixed states participate. A finite sample or a selected pure-state subset cannot replace the density subtype.",
+      "clause": "global-nonclassicality",
+      "conclusion": "Nonclassicality means absence of a common model for the complete Born table, the premise from which finite certification is asserted.",
+      "definitions": "Born probability is the real part of trace of the state-effect product. By trace cyclicity and positivity of both factors it agrees with the real trace in Eq. (1).",
+      "dependencies": "IsDensity, NoncontextualTable and bornProbability are explicitly defined in the frozen Target and depend only on Mathlib.",
+      "hypotheses": "The target assumes IsPOVM and ¬ IsClassical for the same measurement. IsClassical uses the exact shared model predicate for all states.",
+      "nonvacuity": "Positive dimension ensures the density subtype is inhabited. The negation is substantive and concerns existence for the entire family.",
+      "quantifiers": "The density subtype includes all normalized states at once. The target negates the existence of a model for this whole indexed table.",
+      "scope_and_credit": "Paper Definition 2 p. 3 and Eq. (9) p. 4 use the set of circuits over all states. The target follows this global common-model interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No uniform family size or purity restriction is assumed. If n equals zero, an empty table admits a vacuous model and forces 0 ≤ c.",
+      "clause": "universal-bound",
+      "conclusion": "All admitted tables have an upper bound c under the same weights w and the same chosen states, exactly the operational noncontextual inequality.",
+      "definitions": "The finite double sum is the real linear functional of admissible probability tables, with density membership required separately.",
+      "dependencies": "The claim uses finite sums, density predicates and NoncontextualTable only, and imposes no extra quantum realization on the ontic assignments.",
+      "hypotheses": "The inequality holds whenever an arbitrary table has a shared discrete noncontextual model preserving both kinds of operational identity.",
+      "nonvacuity": "The subsequent strict Born violation rules out an empty family or a constant zero functional. The quantified table set is defined by actual models.",
+      "quantifiers": "The family size, family, coefficients and bound are existential within the quantification over M, followed by a universal table quantifier.",
+      "scope_and_credit": "Paper §4.3 pp. 9–10 describes theory-independent inequalities using only operational identities. Conjecture 1 gives the general finite certification assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the bound cannot be a certification. The chosen finite family must contain states, since zero rows would give a contradictory pair of comparisons.",
+      "clause": "strict-born-violation",
+      "conclusion": "The strict comparison is c less than the Born score. Hence the Born table violates an inequality obeyed by every noncontextual table.",
+      "definitions": "The function bornProbability is the real trace of the state-effect product, and the sum describes the actual quantum probability table.",
+      "dependencies": "The frozen target uses only explicit Born probabilities and finite real double sums. Its polarity is the positive conjecture, as fixed in the upstream claim.",
+      "hypotheses": "The states satisfy IsDensity, M satisfies IsPOVM and M is nonclassical according to the global common-model criterion.",
+      "nonvacuity": "The strict violation supplies actual separation of the quantum table and ensures the assertion gives meaningful theory-independent certification.",
+      "quantifiers": "The same existential w, c and finite family from the universal upper bound are used in the simultaneous strict inequality.",
+      "scope_and_credit": "Conjecture 1 p. 10 requires violation of some noncontextual inequality. Example 4 illustrates this with a lower-bound sign convention convertible by negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82d7c7544faac20e6e868e22a0ec4b59e422eff369092a18b8bef52a91c605b8",
+  "repository": "lean4human/L4H-20261210-015134-9A8D-ZhangYingSchmidFinitePreparationCertification",
+  "reviewer_operation": "site-review-_dfAazgD5zt_DUVvvDhg6NyzcNVKe1Aru0H_yAjqc3w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README preserves the full quantifier order and all mathematical conditions of Conjecture 1 within the paper’s positive finite-dimensional and finite-outcome setting. Definitions 1–3 and Eqs. (1)–(6) and (9) establish the common discrete model, normalized assignments, both families of identities and global nonclassicality. Section 4.3 distinguishes the operational inequality from the theory-dependent witness. The frozen target includes both the bound for every admissible table and the strict violation of that same inequality by the actual finite Born table. Both decoded language versions and the supplied KaTeX results correspond to these conditions.",
+  "source_digest": "0508be1b7f6e5546e980af12783ceec2f25cdcb1db72c7e73457cd3a478769f5",
+  "target_id": "proposition"
+}
