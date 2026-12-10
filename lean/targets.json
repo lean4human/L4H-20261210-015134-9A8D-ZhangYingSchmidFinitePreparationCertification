@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015134-9A8D-ZhangYingSchmidFinitePreparationCertification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every POVM $M$ satisfying the assumptions below, there exist finitely many density matrices $\\rho_1,\\dots,\\rho_n$ on $\\mathbb{C}^d$, real coefficients $w_{ab}$, and a real bound $c$ such that every generalized-noncontextual table $p$ for these preparations and $M$ satisfies\n$$\\sum_{a=1}^{n}\\sum_{b=1}^{m} w_{ab}p_{ab}\\le c,$$\nand the Born table strictly violates the bound according to\n$$c<\\sum_{a=1}^{n}\\sum_{b=1}^{m} w_{ab}\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b).$$",
+          "title": "Zhang–Yīng–Schmid Conjecture 1 on finite preparation certification of nonclassical measurements",
+          "value": "The conjecture asks whether the failure of one model on all quantum states always has an operational certificate using finitely many states. The certificate uses only the observed probabilities and the preparation and effect identities."
+        },
+        "zh": {
+          "statement": "证明对满足下列假设的每个测量 $M$，都存在 $\\mathbb{C}^d$ 上有限个密度矩阵 $\\rho_1,\\dots,\\rho_n$、实系数 $w_{ab}$ 和实数上界 $c$，使得这些制备与 $M$ 的每个广义非情境性概率表 $p$ 都满足\n$$\\sum_{a=1}^{n}\\sum_{b=1}^{m}w_{ab}p_{ab}\\le c,$$\n而量子概率严格违反该不等式\n$$c<\\sum_{a=1}^{n}\\sum_{b=1}^{m}w_{ab}\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b).$$",
+          "title": "Zhang–Yīng–Schmid 关于有限制备认证非经典测量的猜想 1",
+          "value": "该猜想问的是，若不存在能解释所有量子态测量统计的共同模型，能否用有限个量子态给出操作性的认证。认证所用的不等式只依赖所观测的概率以及制备与效应的操作恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yujie Zhang",
+          "Yìlè Yı̄ng",
+          "David Schmid"
+        ],
+        "locator": "§4.3, Conjecture 1, printed and PDF p. 10, following Example 4.",
+        "path": "README.md",
+        "prior_credit": "Zhang, Yīng and Schmid state the conjecture in §4.3. Example 4 treats a specific five-outcome measurement family, and Appendix E exhibits the theory dependence of a different witness. TrureTuring proves the full finite-dimensional assertion with discrete summable ontological models in D5.S3.QuantumContext.FinitePreparationCertification.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "revision": "1f8144c1cdb14c52c5f5df422018eb214cef9a32",
+        "sha256": "0508be1b7f6e5546e980af12783ceec2f25cdcb1db72c7e73457cd3a478769f5"
+      },
+      "state": "preparing",
+      "target_digest": "484f7c9c9b12c9202b9878969c86859291ba5cf5f28e7f42f8a6208b5902848b"
+    }
+  }
 }
